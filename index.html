@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Removal & Man and Van Quote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            brand: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .van-fill-transition { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease; }
+    .card-shadow { box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 4px 12px -4px rgba(15, 23, 42, 0.03); }
+    input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900 pb-24 md:pb-0">
+
+  <script>
+    const COMPANY_CONFIG = {
+      isDemoMode: true,
+      name: "Your Removal Co. (Demo)",
+      shortName: "Your Removal Co.",
+      city: "Your UK City",
+      region: "Local & Nationwide UK Removals",
+      whatsappNumber: "447700900077",
+      phoneDisplay: "07700 900 077",
+      rating: "4.9",
+      reviewCount: "140+",
+      vansAvailableToday: 2,
+      transitHourlyRate: 45,
+      lutonHourlyRate: 65,
+      extraHelperRate: 20,
+      insuranceAmount: "£50,000 Goods in Transit",
+      publicLiability: "£2M Public Liability"
+    };
+  </script>
+
+  <!-- Subtle Interactive Demo Banner -->
+  <div id="demo-mode-banner" class="bg-slate-900 text-slate-200 border-b border-slate-800 px-4 py-2 text-center text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold uppercase tracking-wider text-[10px]">Live Interactive Demo</span>
+      <span>Example layout — customised with <strong class="text-white">your company name, logo, exact hourly/mileage rates &amp; WhatsApp number</strong> before launch.</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="font-display font-bold text-slate-900 text-base sm:text-lg tracking-tight block truncate" data-company-name>Your Removal Co. (Demo)</span>
+          <span class="text-xs text-slate-500 hidden sm:block" data-company-region>Local &amp; Nationwide UK Removals</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span id="live-availability-badge">2 Vans Available Today in Your UK City</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a id="header-call-btn" href="tel:07700900077" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span class="hidden sm:inline" data-company-phone>07700 900 077</span>
+          <span class="sm:hidden">Call</span>
+        </a>
+        <a href="#quote-calculator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <span>Instant Quote</span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Interactive Smart Van Estimator -->
+  <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left Column: Executive Trust Proposition -->
+        <div class="lg:col-span-5 space-y-6 lg:pt-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700">
+            <span class="flex items-center text-amber-500">
+              ★★★★★
+            </span>
+            <span id="hero-rating-text">4.9/5 on Google (148 Verified Moves)</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+            Stress-Free Removals &amp; Man and Van in <span class="text-amber-600" data-company-city>Your UK City</span>.
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Calculate your van load, check instant upfront pricing, and lock in your crew in 60 seconds. Fully insured, punctual, and equipped with transit blankets, straps &amp; heavy-duty trolleys.
+          </p>
+
+          <!-- Trust Pills -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 card-shadow flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900" data-insurance-git>£50,000 Goods in Transit</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Full item protection</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 card-shadow flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Same-Day &amp; 7 Days</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">No hidden weekend fees</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 card-shadow flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Blankets &amp; Straps</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Included on every van</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 card-shadow flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Local &amp; Nationwide</div>
+                <div class="text-[11px] text-slate-500 mt-0.5" data-company-region-short>South Yorkshire to anywhere UK</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Jump Links -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold text-slate-500">
+            <a href="#fleet-pricing" class="hover:text-slate-900 underline underline-offset-4">Compare Van Sizes &amp; Hourly Rates</a>
+            <span>•</span>
+            <a href="#reviews" class="hover:text-slate-900 underline underline-offset-4">Read Verified Customer Reviews</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Smart Interactive Van Load & Instant Quote Engine -->
+        <div id="quote-calculator" class="lg:col-span-7 scroll-mt-24">
+          <div class="bg-white rounded-3xl border border-slate-200/90 card-shadow overflow-hidden">
+
+            <!-- Top Bar of Calculator -->
+            <div class="bg-slate-900 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <h2 class="font-display font-bold text-sm sm:text-base tracking-tight">Smart Van Load &amp; Instant Quote Calculator</h2>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-amber-300 border border-slate-700">No obligation • Takes 45 secs</span>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+
+              <!-- Step 1: Move Size Preset -->
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <label class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Select Move Size or Add Items</label>
+                  <button type="button" id="reset-items-btn" class="text-xs font-semibold text-amber-600 hover:text-amber-700">Reset Load</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="preset-buttons">
+                  <button type="button" data-preset="single" class="preset-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 text-left transition bg-slate-50/70">
+                    <div class="text-xs font-bold text-slate-900">Single Items</div>
+                    <div class="text-[11px] text-slate-500">eBay / IKEA</div>
+                  </button>
+                  <button type="button" data-preset="studio" class="preset-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/60 text-left transition">
+                    <div class="text-xs font-bold text-slate-900">Studio / 1-Bed</div>
+                    <div class="text-[11px] text-slate-600">Flat / Student</div>
+                  </button>
+                  <button type="button" data-preset="twobed" class="preset-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 text-left transition bg-slate-50/70">
+                    <div class="text-xs font-bold text-slate-900">2-Bed House</div>
+                    <div class="text-[11px] text-slate-500">Full move</div>
+                  </button>
+                  <button type="button" data-preset="threebed" class="preset-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 text-left transition bg-slate-50/70">
+                    <div class="text-xs font-bold text-slate-900">3+ Bed House</div>
+                    <div class="text-[11px] text-slate-500">Luton / 2 Trips</div>
+                  </button>
+                  <button type="button" data-preset="office" class="preset-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 text-left transition bg-slate-50/70 col-span-2 sm:col-span-1">
+                    <div class="text-xs font-bold text-slate-900">Office Move</div>
+                    <div class="text-[11px] text-slate-500">Desks &amp; IT</div>
+                  </button>
+                </div>
+
+                <!-- Interactive Furniture Quick-Tap Pills -->
+                <div class="mt-3 pt-3 border-t border-slate-100">
+                  <div class="text-[11px] font-medium text-slate-500 mb-2">Fine-tune your load (tap + / - to adjust items):</div>
+                  <div class="flex flex-wrap gap-2" id="furniture-pills"></div>
+                </div>
+              </div>
+
+              <!-- Live Visual Van Capacity Meter -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 text-[11px] font-bold uppercase tracking-wide" id="recommended-van-tag">Recommended: LWB Transit Van</span>
+                    <span class="text-xs font-semibold text-slate-600" id="volume-cuft-label">~320 cu ft</span>
+                  </div>
+                  <span class="text-xs font-bold text-slate-900" id="capacity-percent-label">68% Full</span>
+                </div>
+
+                <!-- Visual Progress Bar with Van Silhouette -->
+                <div class="relative h-6 w-full rounded-xl bg-slate-200/80 overflow-hidden p-0.5 border border-slate-300/60">
+                  <div id="van-capacity-bar" class="h-full rounded-lg bg-amber-500 van-fill-transition flex items-center justify-end pr-2" style="width: 68%;">
+                    <span class="text-[10px] font-extrabold text-slate-950 tracking-tight">LOAD</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span id="van-advice-text">Fits comfortably in a Long Wheelbase Transit with protective blankets.</span>
+                  <button type="button" id="toggle-van-override" class="font-semibold text-slate-800 underline underline-offset-2 shrink-0 ml-2">Upgrade to Luton Van</button>
+                </div>
+              </div>
+
+              <!-- Step 2: UK Postcodes & Floor Access -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="pickup-postcode" class="block text-xs font-bold text-slate-700 mb-1">2. Collection UK Postcode</label>
+                  <input type="text" id="pickup-postcode" placeholder="e.g. S1 2HE" maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm font-semibold uppercase placeholder:normal-case placeholder:font-normal" />
+                </div>
+                <div>
+                  <label for="dropoff-postcode" class="block text-xs font-bold text-slate-700 mb-1">Delivery UK Postcode</label>
+                  <input type="text" id="dropoff-postcode" placeholder="e.g. S11 8PR or M1 1AE" maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm font-semibold uppercase placeholder:normal-case placeholder:font-normal" />
+                </div>
+              </div>
+
+              <!-- Step 3: Crew Size, Stairs/Lift & Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label for="crew-select" class="block text-xs font-bold text-slate-700 mb-1">3. Crew Size</label>
+                  <select id="crew-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-amber-500 outline-none text-xs sm:text-sm font-semibold text-slate-800">
+                    <option value="1">1 Man (Driver Helps Load)</option>
+                    <option value="2" selected>2 Men (Full Heavy Lifting)</option>
+                    <option value="3">3 Men (Fast Large Move)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="access-select" class="block text-xs font-bold text-slate-700 mb-1">Stairs / Lift Access</label>
+                  <select id="access-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-amber-500 outline-none text-xs sm:text-sm font-semibold text-slate-800">
+                    <option value="ground">Ground Floor / Lift</option>
+                    <option value="stairs_low">1st – 2nd Floor Stairs</option>
+                    <option value="stairs_high">3rd+ Floor (No Lift)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="move-date" class="block text-xs font-bold text-slate-700 mb-1">Preferred Move Date</label>
+                  <input type="date" id="move-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-amber-500 outline-none text-xs sm:text-sm font-semibold text-slate-800" />
+                </div>
+              </div>
+
+              <!-- Quick Urgency Pills -->
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500">Quick select:</span>
+                <button type="button" data-day-offset="0" class="day-pill px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">Today (Express)</button>
+                <button type="button" data-day-offset="1" class="day-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">Tomorrow</button>
+                <button type="button" data-day-offset="weekend" class="day-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">This Weekend</button>
+              </div>
+
+              <!-- Instant Price Estimate Box & Primary CTA -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Example Guide Estimate</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">100% Customisable to Your Rates</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-400" id="price-range-display">£110 – £145</span>
+                    <span class="text-xs text-slate-300" id="est-hours-display">(Est. 2 hrs • 2 Men)</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">Tailored to your exact hourly, mileage, or fixed-job pricing rules.</p>
+                </div>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-400" id="price-range-display">£110 – £145</span>
+                    <span class="text-xs text-slate-300" id="est-hours-display">(Est. 2 hrs • 2 Men)</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">Includes fuel, blankets, straps &amp; <span data-insurance-git-inline>£50,000 transit insurance</span>.</p>
+                </div>
+
+                <div class="flex flex-col gap-2 shrink-0">
+                  <button type="button" id="send-whatsapp-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>Send Quote to WhatsApp</span>
+                  </button>
+                  <button type="button" id="copy-quote-btn" class="text-[11px] font-semibold text-slate-300 hover:text-white underline underline-offset-2 text-center cursor-pointer">
+                    Copy formatted quote brief
+                  </button>
+                </div>
+              </div>
+
+              <!-- Subtle Toast Feedback -->
+              <div id="quote-toast" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center">
+                Quote brief copied! Opening WhatsApp with your move details...
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet & Transparent Hourly Rates -->
+  <section id="fleet-pricing" class="py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Transparent UK Rates</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Modern Fleet. Clear Hourly &amp; Fixed Pricing.</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Every booking includes clean, GPS-tracked vans stocked with padded furniture blankets, heavy-duty ratchet straps, and sack trucks.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <!-- LWB Transit Card -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-800">Most Popular for Flats</span>
+              <span class="font-display text-2xl font-extrabold text-slate-900">From <span id="card-transit-rate">£45</span><span class="text-sm font-medium text-slate-500">/hr</span></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 mt-4">Long Wheelbase (LWB) High-Roof Van</h3>
+            <p class="text-sm text-slate-600 mt-1">Ideal for studio &amp; 1-bed flats, student moves, eBay/IKEA collections, and urgent courier loads.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Load space: 4.2m (L) × 1.7m (W) × 1.9m (H)</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Holds up to 25–30 medium boxes + bed, sofa &amp; white goods</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Available with 1, 2, or 3 uniformed movers</li>
+            </ul>
+          </div>
+          <a href="#quote-calculator" onclick="selectVanPreset('studio')" class="mt-6 w-full py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 font-semibold text-sm text-center transition">Select LWB Van in Calculator</a>
+        </div>
+
+        <!-- Luton Tail-Lift Card -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white border border-slate-800 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3.5 py-1 bg-amber-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider rounded-bl-2xl">Full House Moves</div>
+          <div>
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-amber-300">Hydraulic Tail-Lift</span>
+              <span class="font-display text-2xl font-extrabold text-white">From <span id="card-luton-rate">£65</span><span class="text-sm font-medium text-slate-400">/hr</span></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-4">Luton Box Van with 500kg Tail-Lift</h3>
+            <p class="text-sm text-slate-300 mt-1">Built for 2–3 bedroom houses, heavy appliances, pianos, and full office relocations in fewer trips.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 font-bold">✓</span> Huge box capacity: 4.1m (L) × 2.0m (W) × 2.2m (H)</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 font-bold">✓</span> Hydraulic tail-lift for safe loading of heavy furniture</li>
+              <li class="flex items-center gap-2.5"><span class="text-amber-400 font-bold">✓</span> 20+ quilted transit blankets &amp; wardrobe boxes available</li>
+            </ul>
+          </div>
+          <a href="#quote-calculator" onclick="selectVanPreset('twobed')" class="mt-6 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm text-center transition">Select Luton Van in Calculator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Process -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simple &amp; Reliable</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">How Your Move Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/80 card-shadow">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-display font-extrabold flex items-center justify-center text-base">1</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mt-4">Build Your Instant Quote</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Select your items, postcodes, and crew size above, then tap to send your structured brief directly to our WhatsApp dispatch.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/80 card-shadow">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-display font-extrabold flex items-center justify-center text-base">2</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mt-4">Confirm Slot in Minutes</h3>
+          <p class="text-sm text-slate-600 mt-1.5">We confirm your exact arrival window and fixed or hourly rate straight away — no lengthy call centres or surprise surcharges.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/80 card-shadow">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-display font-extrabold flex items-center justify-center text-base">3</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mt-4">Careful Load &amp; Delivery</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Our uniformed team blankets, straps, transports, and places every item into the exact room you want at your new address.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Local Reviews -->
+  <section id="reviews" class="py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Customer Feedback</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Trusted Across <span data-company-city>Your UK City</span> &amp; Beyond</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
+          <span class="text-amber-500 text-sm">★★★★★</span>
+          <span id="reviews-summary-badge">4.9 Average • 148 Reviews</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+          <div class="text-amber-500 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 mt-3 leading-relaxed">"Booked a 2-man Luton van for our 2-bedroom flat move. Arrived 10 minutes early, wrapped our glass dining table and sofa properly, and finished ahead of schedule. Worth every penny."</p>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-900">James T.</span>
+            <span class="text-slate-500">2-Bed Flat Move</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+          <div class="text-amber-500 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 mt-3 leading-relaxed">"Needed a same-day collection for a large wardrobe and washing machine. Sent the quote via WhatsApp and the van was at the pickup address within 90 minutes. Super polite and careful."</p>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-900">Sarah M.</span>
+            <span class="text-slate-500">Same-Day Single Items</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+          <div class="text-amber-500 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 mt-3 leading-relaxed">"Used them for our small office relocation. Zero damage to monitors or desks, transparent pricing with no hidden stair charges, and really friendly guys."</p>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-900">David R.</span>
+            <span class="text-slate-500">Office Relocation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UK Moving FAQ -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">Frequently Asked Questions</h2>
+      <div class="mt-8 space-y-3">
+        <details class="group p-5 rounded-2xl bg-white border border-slate-200/90 card-shadow" open>
+          <summary class="font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between">
+            <span>Are my furniture and boxes insured during transit?</span>
+            <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Yes. Every move is covered by comprehensive <span data-insurance-git-inline>£50,000 Goods in Transit</span> insurance and £2M Public Liability cover. We also use thick padded transit blankets and ratchet straps to prevent movement inside the van.</p>
+        </details>
+
+        <details class="group p-5 rounded-2xl bg-white border border-slate-200/90 card-shadow">
+          <summary class="font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between">
+            <span>Do you charge extra for stairs, ULEZ, or weekend moves?</span>
+            <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">We operate 7 days a week at standard rates with no weekend surcharge. All our vans are Euro 6 ULEZ/Clean Air Zone compliant. Simply select your floor level in the calculator above so we allocate the right time and crew.</p>
+        </details>
+
+        <details class="group p-5 rounded-2xl bg-white border border-slate-200/90 card-shadow">
+          <summary class="font-display font-bold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between">
+            <span>Can I ride in the van with my belongings?</span>
+            <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Yes, up to 1–2 passengers can travel free of charge in the cab (depending on the crew size booked). Just mention it in your WhatsApp message so we reserve the seat.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-display font-bold text-white text-sm" data-company-name>Your Removal Co. (Demo)</span>
+        <span class="block sm:inline sm:ml-2" data-company-region>Local &amp; Nationwide UK Removals</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span data-insurance-git>£50,000 Goods in Transit Insured</span>
+        <span>•</span>
+        <a id="footer-call-link" href="tel:07700900077" class="text-amber-400 font-semibold hover:underline" data-company-phone>07700 900 077</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Quick-Quote Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Est. Quote</div>
+      <div class="font-display font-extrabold text-amber-400 text-lg leading-tight" id="mobile-bar-price">£110 – £145</div>
+    </div>
+    <button type="button" id="mobile-whatsapp-btn" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-display font-bold text-xs flex items-center gap-1.5 shadow-md">
+      <span>Book on WhatsApp</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const ITEMS_CATALOG = [
+      { id: 'sofa', label: 'Sofa / Couch', cuft: 55 },
+      { id: 'bed', label: 'Double Bed', cuft: 50 },
+      { id: 'wardrobe', label: 'Wardrobe', cuft: 45 },
+      { id: 'washer', label: 'Washing Machine', cuft: 25 },
+      { id: 'fridge', label: 'Fridge Freezer', cuft: 35 },
+      { id: 'desk', label: 'Desk / Table', cuft: 30 },
+      { id: 'boxes', label: '5× Moving Boxes', cuft: 20 }
+    ];
+
+    const PRESETS = {
+      single: { sofa: 1, bed: 0, wardrobe: 0, washer: 0, fridge: 0, desk: 0, boxes: 1 },
+      studio: { sofa: 1, bed: 1, wardrobe: 1, washer: 1, fridge: 0, desk: 1, boxes: 3 },
+      twobed: { sofa: 2, bed: 2, wardrobe: 2, washer: 1, fridge: 1, desk: 1, boxes: 6 },
+      threebed: { sofa: 2, bed: 3, wardrobe: 3, washer: 1, fridge: 1, desk: 2, boxes: 10 },
+      office: { sofa: 0, bed: 0, wardrobe: 1, washer: 0, fridge: 1, desk: 4, boxes: 8 }
+    };
+
+    let state = {
+      preset: 'studio',
+      counts: { ...PRESETS.studio },
+      forceLuton: false,
+      crew: 2,
+      access: 'ground',
+      pickup: '',
+      dropoff: '',
+      date: ''
+    };
+
+    function applyCompanyConfig() {
+      const demoBanner = document.getElementById('demo-mode-banner');
+      if (demoBanner) {
+        demoBanner.style.display = COMPANY_CONFIG.isDemoMode ? 'block' : 'none';
+      }
+      document.title = `Instant Removal & Man and Van Quote | ${COMPANY_CONFIG.name}`;
+      document.querySelectorAll('[data-company-name]').forEach(el => el.textContent = COMPANY_CONFIG.name);
+      document.querySelectorAll('[data-company-city]').forEach(el => el.textContent = COMPANY_CONFIG.city);
+      document.querySelectorAll('[data-company-region]').forEach(el => el.textContent = COMPANY_CONFIG.region);
+      document.querySelectorAll('[data-company-region-short]').forEach(el => el.textContent = `${COMPANY_CONFIG.city} to anywhere UK`);
+      document.querySelectorAll('[data-company-phone]').forEach(el => el.textContent = COMPANY_CONFIG.phoneDisplay);
+      document.querySelectorAll('[data-insurance-git]').forEach(el => el.textContent = COMPANY_CONFIG.insuranceAmount);
+      document.querySelectorAll('[data-insurance-git-inline]').forEach(el => el.textContent = COMPANY_CONFIG.insuranceAmount.toLowerCase());
+
+      const telClean = COMPANY_CONFIG.phoneDisplay.replace(/\s+/g, '');
+      document.getElementById('header-call-btn').href = `tel:${telClean}`;
+      document.getElementById('footer-call-link').href = `tel:${telClean}`;
+      document.getElementById('live-availability-badge').textContent = `${COMPANY_CONFIG.vansAvailableToday} Vans Available Today in ${COMPANY_CONFIG.city}`;
+      document.getElementById('hero-rating-text').textContent = `${COMPANY_CONFIG.rating}/5 on Google (${COMPANY_CONFIG.reviewCount} Verified Moves)`;
+      document.getElementById('reviews-summary-badge').textContent = `${COMPANY_CONFIG.rating} Average • ${COMPANY_CONFIG.reviewCount} Reviews`;
+      document.getElementById('card-transit-rate').textContent = `£${COMPANY_CONFIG.transitHourlyRate}`;
+      document.getElementById('card-luton-rate').textContent = `£${COMPANY_CONFIG.lutonHourlyRate}`;
+    }
+
+    function renderFurniturePills() {
+      const container = document.getElementById('furniture-pills');
+      container.innerHTML = '';
+      ITEMS_CATALOG.forEach(item => {
+        const qty = state.counts[item.id] || 0;
+        const active = qty > 0;
+        const pill = document.createElement('div');
+        pill.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition ${
+          active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'
+        }`;
+        pill.innerHTML = `
+          <span>${item.label}</span>
+          <button type="button" aria-label="Decrease ${item.label}" class="w-5 h-5 rounded-md ${active ? 'bg-slate-700 hover:bg-slate-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'} flex items-center justify-center font-bold cursor-pointer" data-action="dec" data-id="${item.id}">-</button>
+          <span class="min-w-[14px] text-center ${active ? 'text-amber-400' : 'text-slate-500'}">${qty}</span>
+          <button type="button" aria-label="Increase ${item.label}" class="w-5 h-5 rounded-md ${active ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-slate-100 hover:bg-slate-200 text-slate-800'} flex items-center justify-center font-bold cursor-pointer" data-action="inc" data-id="${item.id}">+</button>
+        `;
+        container.appendChild(pill);
+      });
+    }
+
+    function calculateQuote() {
+      let totalCuft = 0;
+      ITEMS_CATALOG.forEach(item => {
+        totalCuft += (state.counts[item.id] || 0) * item.cuft;
+      });
+      if (totalCuft === 0) totalCuft = 45;
+
+      const LWB_MAX = 470;
+      const LUTON_MAX = 780;
+      const needsLuton = state.forceLuton || totalCuft > 410;
+      const vanCapacity = needsLuton ? LUTON_MAX : LWB_MAX;
+      const fillPct = Math.min(100, Math.round((totalCuft / vanCapacity) * 100));
+
+      const vanName = needsLuton ? 'Luton Box Van (Tail-Lift)' : 'LWB High-Roof Transit Van';
+      document.getElementById('recommended-van-tag').textContent = `Recommended: ${needsLuton ? 'Luton Tail-Lift Van' : 'LWB Transit Van'}`;
+      document.getElementById('volume-cuft-label').textContent = `~${totalCuft} cu ft`;
+      document.getElementById('capacity-percent-label').textContent = `${fillPct}% Full`;
+
+      const bar = document.getElementById('van-capacity-bar');
+      bar.style.width = `${Math.max(14, fillPct)}%`;
+      bar.className = `h-full rounded-lg van-fill-transition flex items-center justify-end pr-2 ${
+        fillPct > 90 ? 'bg-rose-500' : fillPct > 70 ? 'bg-amber-500' : 'bg-emerald-500'
+      }`;
+
+      const toggleBtn = document.getElementById('toggle-van-override');
+      if (needsLuton && totalCuft <= 410) {
+        toggleBtn.textContent = 'Switch back to LWB Van';
+        document.getElementById('van-advice-text').textContent = 'Upgraded to Luton Box Van for extra headroom & tail-lift loading.';
+      } else if (needsLuton) {
+        toggleBtn.textContent = 'Luton Required';
+        document.getElementById('van-advice-text').textContent = totalCuft > LUTON_MAX
+          ? 'Large household volume — may require 1 full Luton load + extra shuttle trip.'
+          : 'Fits safely inside our Luton Box Van with 500kg hydraulic tail-lift.';
+      } else {
+        toggleBtn.textContent = 'Upgrade to Luton Van';
+        document.getElementById('van-advice-text').textContent = 'Fits comfortably in a Long Wheelbase Transit with protective blankets.';
+      }
+
+      const baseVanRate = needsLuton ? COMPANY_CONFIG.lutonHourlyRate : COMPANY_CONFIG.transitHourlyRate;
+      const extraCrewCost = Math.max(0, state.crew - 1) * COMPANY_CONFIG.extraHelperRate;
+      const hourlyTotal = baseVanRate + extraCrewCost;
+
+      let estHours = 2;
+      if (totalCuft > 620) estHours = 5;
+      else if (totalCuft > 420) estHours = 4;
+      else if (totalCuft > 240) estHours = 3;
+
+      if (state.access === 'stairs_low') estHours += 0.5;
+      if (state.access === 'stairs_high') estHours += 1;
+
+      const lowEstimate = Math.round(hourlyTotal * estHours);
+      const highEstimate = Math.round(lowEstimate + hourlyTotal * 0.65);
+
+      const priceText = `£${lowEstimate} – £${highEstimate}`;
+      document.getElementById('price-range-display').textContent = priceText;
+      document.getElementById('mobile-bar-price').textContent = priceText;
+      document.getElementById('est-hours-display').textContent = `(Est. ${estHours} hrs • ${state.crew} ${state.crew === 1 ? 'Man' : 'Men'})`;
+
+      return {
+        vanName,
+        totalCuft,
+        fillPct,
+        estHours,
+        priceText
+      };
+    }
+
+    function selectVanPreset(presetKey) {
+      state.preset = presetKey;
+      state.counts = { ...PRESETS[presetKey] };
+      state.forceLuton = presetKey === 'twobed' || presetKey === 'threebed' || presetKey === 'office';
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const isSelected = btn.dataset.preset === presetKey;
+        btn.className = isSelected
+          ? 'preset-btn p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/60 text-left transition'
+          : 'preset-btn p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 text-left transition bg-slate-50/70';
+      });
+
+      renderFurniturePills();
+      calculateQuote();
+    }
+
+    function buildWhatsAppMessage() {
+      const summary = calculateQuote();
+      const jobId = `UK-${Math.floor(1000 + Math.random() * 9000)}`;
+      const pickup = (document.getElementById('pickup-postcode').value || 'Not entered').toUpperCase();
+      const dropoff = (document.getElementById('dropoff-postcode').value || 'Not entered').toUpperCase();
+      const dateVal = document.getElementById('move-date').value || 'Flexible / ASAP';
+      const accessLabels = {
+        ground: 'Ground Floor / Lift',
+        stairs_low: '1st–2nd Floor Stairs',
+        stairs_high: '3rd+ Floor (No Lift)'
+      };
+
+      const itemLines = ITEMS_CATALOG
+        .filter(i => (state.counts[i.id] || 0) > 0)
+        .map(i => `• ${state.counts[i.id]}x ${i.label}`)
+        .join('\n') || '• Custom small load';
+
+      return [
+        `Hi ${COMPANY_CONFIG.name}! I'd like to confirm availability for a move quote:`,
+        ``,
+        `*Ref:* #${jobId}`,
+        `*Vehicle:* ${summary.vanName} (~${summary.fillPct}% load / ${summary.totalCuft} cu ft)`,
+        `*Crew:* ${state.crew} ${state.crew === 1 ? 'Man (Driver + Load)' : 'Men (Full Lifting)'}`,
+        `*From:* ${pickup}  →  *To:* ${dropoff}`,
+        `*Access:* ${accessLabels[state.access]}`,
+        `*Preferred Date:* ${dateVal}`,
+        `*Online Guide Estimate:* ${summary.priceText} (Est. ${summary.estHours} hrs)`,
+        ``,
+        `*Main Items:*`,
+        itemLines,
+        ``,
+        `Please let me know if this slot is available!`
+      ].join('\n');
+    }
+
+    function triggerWhatsAppQuote() {
+      const msg = buildWhatsAppMessage();
+      const encoded = encodeURIComponent(msg);
+      const url = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encoded}`;
+
+      const toast = document.getElementById('quote-toast');
+      toast.textContent = 'Opening WhatsApp with your structured removal quote brief...';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4500);
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyQuoteBrief() {
+      const msg = buildWhatsAppMessage();
+      const textarea = document.createElement('textarea');
+      textarea.value = msg;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('quote-toast');
+        toast.textContent = 'Quote summary copied to clipboard!';
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function setQuickDate(offset) {
+      const input = document.getElementById('move-date');
+      const d = new Date();
+      if (offset === 'weekend') {
+        const day = d.getDay();
+        const daysUntilSat = (6 - day + 7) % 7 || 7;
+        d.setDate(d.getDate() + daysUntilSat);
+      } else {
+        d.setDate(d.getDate() + Number(offset));
+      }
+      input.value = d.toISOString().split('T')[0];
+      state.date = input.value;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyCompanyConfig();
+      setQuickDate(0);
+      renderFurniturePills();
+      calculateQuote();
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectVanPreset(btn.dataset.preset));
+      });
+
+      document.getElementById('furniture-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const current = state.counts[id] || 0;
+        state.counts[id] = btn.dataset.action === 'inc' ? current + 1 : Math.max(0, current - 1);
+        renderFurniturePills();
+        calculateQuote();
+      });
+
+      document.getElementById('reset-items-btn').addEventListener('click', () => {
+        Object.keys(state.counts).forEach(k => state.counts[k] = 0);
+        state.forceLuton = false;
+        renderFurniturePills();
+        calculateQuote();
+      });
+
+      document.getElementById('toggle-van-override').addEventListener('click', () => {
+        state.forceLuton = !state.forceLuton;
+        calculateQuote();
+      });
+
+      document.getElementById('crew-select').addEventListener('change', (e) => {
+        state.crew = Number(e.target.value);
+        calculateQuote();
+      });
+
+      document.getElementById('access-select').addEventListener('change', (e) => {
+        state.access = e.target.value;
+        calculateQuote();
+      });
+
+      document.querySelectorAll('.day-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.day-pill').forEach(p => {
+            p.className = 'day-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition';
+          });
+          pill.className = 'day-pill px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition';
+          setQuickDate(pill.dataset.dayOffset);
+        });
+      });
+
+      document.getElementById('send-whatsapp-btn').addEventListener('click', triggerWhatsAppQuote);
+      document.getElementById('mobile-whatsapp-btn').addEventListener('click', triggerWhatsAppQuote);
+      document.getElementById('copy-quote-btn').addEventListener('click', copyQuoteBrief);
+    });
+  </script>
+</body>
+</html>
